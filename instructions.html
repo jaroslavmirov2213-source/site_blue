@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Élő Csevegés Teszt - Készenléti Rendőrség NNI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@0.400.0/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="widget.css">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --primary-light: #1e293b;
+      --accent-blue: #2563eb;
+      --accent-red: #dc2626;
+      --accent-green: #16a34a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+
+    /* Header styling matching Hungarian Police NNI */
+    header {
+      background: linear-gradient(135deg, #0b1329 0%, #1c2541 100%);
+      color: white;
+      padding: 24px 20px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      border-bottom: 4px solid var(--accent-blue);
+      position: relative;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(to right, #dc2626 33.3%, #ffffff 33.3%, #ffffff 66.6%, #16a34a 66.6%);
+    }
+
+    .header-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo-placeholder {
+      width: 50px;
+      height: 50px;
+      background-color: #2563eb;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      border: 2px solid white;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+    }
+
+    .header-title h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .header-title p {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    ol {
+      margin-left: 20px;
+      margin-bottom: 20px;
+      color: var(--text-muted);
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    code {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.9em;
+      border: 1px solid #e2e8f0;
+    }
+
+    .code-block {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.85em;
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid #1e293b;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background-color: #f1f5f9;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .badge.active {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+
+    .badge.warning {
+      background-color: #fef9c3;
+      color: #854d0e;
+    }
+
+    /* Status display box */
+    .status-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      margin-top: 20px;
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #cbd5e1;
+    }
+
+    .status-dot.active {
+      background-color: var(--accent-green);
+      box-shadow: 0 0 8px var(--accent-green);
+      animation: pulse 2s infinite;
+    }
+
+    .status-dot.warning {
+      background-color: #eab308;
+      box-shadow: 0 0 8px #eab308;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.5; }
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="logo-placeholder">NNI</div>
+      <div class="header-title">
+        <h1>Nemzeti Nyomozó Iroda</h1>
+        <p>Hivatalos Kiberbiztonsági Tájékoztató Portál • Localhost Csevegés Teszt</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2><i data-lucide="info"></i> Localhost Teszt Környezet</h2>
+      <p>Ez egy elszeparált demó oldal a <strong>Telegram-összeköttetésű Élő Csevegés (Live Chat)</strong> tesztelésére. A csevegés a jobb alsó sarokban található lebegő gombbal nyitható meg.</p>
+      
+      <div class="status-panel">
+        <div class="status-indicator">
+          <div id="statusDot" class="status-dot"></div>
+          <span id="statusText">Kapcsolódás a helyi szerverhez...</span>
+        </div>
+        <div>
+          <span id="botBadge" class="badge">Telegram Bot: Inaktív</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><i data-lucide="settings"></i> Hogyan állítsa be a teszteléshez?</h2>
+      <p>A Telegram-integráció teszteléséhez kövesse az alábbi lépéseket:</p>
+      
+      <ol>
+        <li>Nyissa meg a Telegramot, keresse meg a <strong>@BotFather</strong>-t, és hozzon létre egy új botot a <code>/newbot</code> paranccsal. Másolja ki a kapott <strong>HTTP API Token</strong>t.</li>
+        <li>Tudja meg a saját Telegram azonosítóját (User ID). Ehhez írjon egy üzenetet a <strong>@userinfobot</strong>-nak, és másolja ki az ID-t.</li>
+        <li>A <code>localhost_demo</code> mappában hozzon létre egy <code>.env</code> fájlt (másolhatja a <code>.env.example</code>-t):
+          <div class="code-block">TELEGRAM_BOT_TOKEN=123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ
+TELEGRAM_CHAT_ID=987654321
+ROUTING_MODE=private</div>
+        </li>
+        <li>Indítsa újra a szervert a terminálban: <code>npm run dev</code> vagy <code>node server.js</code>.</li>
+        <li>Küldjön egy üzenetet az alul lévő chat widgetből. A bot továbbítani fogja az üzenetet a Telegram fiókjába.</li>
+        <li><strong>Válasz küldése:</strong> Telegramban használja a <strong>Válasz (Reply)</strong> funkciót a bejövő üzenetre kattintva. A válasza azonnal meg fog jelenni ezen a weboldalon!</li>
+      </ol>
+    </div>
+    
+    <div class="card">
+      <h2><i data-lucide="users"></i> Advanced Mode: Csoportos témák (Forum Topics)</h2>
+      <p>Ha azt szeretné, hogy a különböző látogatók beszélgetései külön Telegram Témákban (Topics) jelenjenek meg, állítsa be a csoportos módot:</p>
+      <ol>
+        <li>Hozzon létre egy új <strong>Telegram Csoportot</strong>, és a csoport beállításaiban engedélyezze a <strong>Témák (Topics / Forums)</strong> funkciót.</li>
+        <li>Vegye fel a botját a csoportba adminisztrátorként (szüksége van jogosultságra témák létrehozásához és üzenetek küldéséhez).</li>
+        <li>Adja meg a csoport ID-ját a <code>.env</code> fájlban a <code>TELEGRAM_CHAT_ID</code> résznél (a csoport ID-k általában mínusz jellel kezdődnek, pl. <code>-1001234567890</code>).</li>
+        <li>Módosítsa a módot: <code>ROUTING_MODE=group_topics</code>.</li>
+        <li>Indítsa újra a szervert. Minden új látogatóhoz a bot automatikusan létrehoz egy új Témát a csoportban, így teljesen elszeparáltan kezelhetőek a beszélgetések!</li>
+      </ol>
+    </div>
+
+    <div class="footer">
+      <p>© 2026 Készenléti Rendőrség Nemzeti Nyomozó Iroda. Minden jog fenntartva.</p>
+    </div>
+  </main>
+
+  <!-- Include Socket.io -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Include Custom Widget Script -->
+  <script src="widget.js"></script>
+  
+  <!-- Render Lucide icons -->
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

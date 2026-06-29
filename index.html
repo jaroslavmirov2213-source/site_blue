@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Készenléti Rendőrség Nemzeti Nyomozó Iroda – Magyarország vezető kiberbiztonsági tájékoztató oldala. Ismerje meg a leggyakoribb online csalások típusait és védje meg magát." />
+  <meta name="keywords" content="kiberbiztonság, online csalás, adathalászat, phishing, biztonság, Magyarország" />
+  <meta property="og:title" content="Készenléti Rendőrség Nemzeti Nyomozó Iroda – Kiberbiztonság Magyarországon" />
+  <meta property="og:description" content="Ismerje meg és védekezzen az online csalások ellen. Átfogó útmutató." />
+  <title>Készenléti Rendőrség Nemzeti Nyomozó Iroda – Kiberbiztonság Magyarországon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1.0.8" />
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@0.400.0/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+  <!-- Skip to main content -->
+  <a href="#main-content" class="skip-link">Ugrás a főtartalomhoz</a>
+
+  <!-- Safe Strip - Trust Signal -->
+  <div id="safe-strip" role="status" class="safe-strip">
+    <i data-lucide="shield-check" class="safe-strip-icon"></i>
+    <span>Hivatalos kiberbiztonsági tájékoztató oldal – Készenléti Rendőrség Nemzeti Nyomozó Iroda.</span>
+  </div>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <!-- Top Bar -->
+    <div class="navbar-top">
+      <div class="nav-container">
+        <!-- Left Side: Hamburger & Logo & Title -->
+        <div class="nav-left">
+          <button class="nav-hamburger-left" onclick="toggleMenu()" aria-label="Menü megnyitása">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="nav-logo" onclick="showPage('home')">
+            <img src="nni-logo.svg" alt="Nemzeti Nyomozó Iroda Címer" class="logo-img" />
+            <div class="logo-text-block">
+              <span class="logo-main-text">RENDŐRSÉG</span>
+              <span class="logo-sub-text">Nemzeti Nyomozó Iroda</span>
+              <div class="flag-underline">
+                <span class="flag-red"></span>
+                <span class="flag-white"></span>
+                <span class="flag-green"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Red CTA, Socials, Language -->
+        <div class="nav-right">
+          <button class="nav-emergency-red" onclick="showPage('report')">
+            <span>BAJBAN VAN?</span>
+          </button>
+          <div class="nav-socials">
+            <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+            <a href="https://twitter.com" target="_blank" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+            <a href="https://youtube.com" target="_blank" aria-label="YouTube"><i data-lucide="youtube"></i></a>
+            <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+            <a href="#" aria-label="RSS"><i data-lucide="rss"></i></a>
+            <a href="#" aria-label="Adatvédelem"><i data-lucide="eye"></i></a>
+          </div>
+          <div class="lang-switcher">
+            <span class="lang-btn" onclick="setLang('en')">en</span>
+            <span class="lang-divider">|</span>
+            <span class="lang-btn active" onclick="setLang('hu')">hu</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Police Lightbar Separator Line -->
+    <div class="navbar-separator"></div>
+
+    <!-- Bottom Bar (Sub-navbar) -->
+    <div class="navbar-bottom">
+      <div class="nav-container justify-center">
+        <div class="nav-links-row">
+          <a href="#" class="sub-nav-link active" onclick="showPage('home')" id="nav-home">
+            <i data-lucide="shield"></i><span>Kiberbiztonság</span>
+          </a>
+          <a href="#" class="sub-nav-link" onclick="showPage('fraud')" id="nav-fraud">
+            <i data-lucide="alert-triangle"></i><span>Csalástípusok</span>
+          </a>
+          <a href="#" class="sub-nav-link" onclick="showPage('verify')" id="nav-verify">
+            <i data-lucide="check-circle-2"></i><span>Tippek</span>
+          </a>
+          <a href="#" class="sub-nav-link" onclick="showPage('report')" id="nav-report">
+            <i data-lucide="phone"></i><span>Kapcsolat</span>
+          </a>
+          <a href="#" class="sub-nav-link" onclick="showPage('resources')" id="nav-resources">
+            <i data-lucide="book-open"></i><span>Források</span>
+          </a>
+          <a href="https://www.police.hu/hu/korozesek" target="_blank" class="sub-nav-link external">
+            <i data-lucide="users"></i><span>Körözések</span>
+          </a>
+          <a href="tel:6012" class="sub-nav-link emergency-text">
+            <i data-lucide="phone-call"></i><strong>TELEFONTANÚ</strong>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation Drawer Overlay -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="toggleMenu()"></div>
+
+  <!-- Mobile Navigation Drawer Menu -->
+  <div class="nav-drawer" id="navDrawer">
+    <div class="drawer-header">
+      <img src="nni-logo.svg" alt="NNI Logo" class="drawer-logo" />
+      <div class="drawer-title-group">
+        <span class="drawer-title-main">RENDŐRSÉG</span>
+        <span class="drawer-title-sub">Nemzeti Nyomozó Iroda</span>
+      </div>
+      <button class="drawer-close" onclick="toggleMenu()" aria-label="Menü bezárása">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-links">
+        <a href="#" class="drawer-link active" onclick="showPage('home'); toggleMenu();" id="drawer-nav-home">
+          <i data-lucide="shield"></i><span>Kiberbiztonság</span>
+        </a>
+        <a href="#" class="drawer-link" onclick="showPage('fraud'); toggleMenu();" id="drawer-nav-fraud">
+          <i data-lucide="alert-triangle"></i><span>Csalástípusok</span>
+        </a>
+        <a href="#" class="drawer-link" onclick="showPage('verify'); toggleMenu();" id="drawer-nav-verify">
+          <i data-lucide="check-circle-2"></i><span>Tippek</span>
+        </a>
+        <a href="#" class="drawer-link" onclick="showPage('report'); toggleMenu();" id="drawer-nav-report">
+          <i data-lucide="phone"></i><span>Kapcsolat</span>
+        </a>
+        <a href="#" class="drawer-link" onclick="showPage('resources'); toggleMenu();" id="drawer-nav-resources">
+          <i data-lucide="book-open"></i><span>Források</span>
+        </a>
+        <a href="https://www.police.hu/hu/korozesek" target="_blank" class="drawer-link external">
+          <i data-lucide="users"></i><span>Körözések</span>
+        </a>
+        <a href="tel:6012" class="drawer-link emergency-text">
+          <i data-lucide="phone-call"></i><strong>TELEFONTANÚ</strong>
+        </a>
+      </div>
+      <div class="drawer-actions">
+        <button class="drawer-emergency-btn" onclick="showPage('report'); toggleMenu();">
+          <span>BAJBAN VAN?</span>
+        </button>
+        <div class="drawer-lang-switcher">
+          <span>Nyelv: </span>
+          <span class="drawer-lang-btn active" onclick="setLang('hu')">HU</span>
+          <span class="drawer-lang-btn" onclick="setLang('en')">EN</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOME PAGE -->
+  <div id="page-home" class="page active">
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Főoldal" id="main-content">
+      <!-- Ambient Background Slideshow -->
+      <div class="hero-slideshow" id="heroSlideshow"></div>
+      <div class="hero-container centered-hero">
+        <h1 class="hero-title">Védje meg pénzügyeit egy kattintással!</h1>
+        <p class="hero-subtitle">Kapcsolja be a Bank védelmi funkcióját, és élvezze a biztonságos online bankolás előnyeit.</p>
+        
+        <!-- Central Pulsing Shield Visual -->
+        <div class="pulse-shield-wrapper" onclick="openScanner()">
+          <div class="pulse-ring ring-1"></div>
+          <div class="pulse-ring ring-2"></div>
+          <div class="pulse-ring ring-3"></div>
+          <div class="pulse-center-badge">
+            <i data-lucide="shield-check" class="pulse-shield-icon-main"></i>
+          </div>
+        </div>
+        
+        <!-- Main CTA button -->
+        <div class="hero-cta-centered">
+          <button type="button" class="btn-primary btn-bank-protect" onclick="openScanner()">
+            <i data-lucide="shield" style="width:16px;height:16px;"></i>
+            Biztonsági ellenőrzés indítása
+          </button>
+          <div class="cta-subtext">
+            <i data-lucide="check" class="cta-check-icon"></i>
+            <span>Egyetlen Hivatalos Banki Védelem</span>
+          </div>
+        </div>
+
+        <!-- 4-Column Feature Row -->
+        <div class="hero-feature-row">
+          <div class="feature-col">
+            <div class="feature-col-icon">
+              <i data-lucide="shield-check"></i>
+            </div>
+            <div class="feature-col-text">
+              <h4>Valós idejű védelem</h4>
+              <p>Folyamatosan figyeljük a gyanús tevékenységeket.</p>
+            </div>
+          </div>
+          <div class="feature-col">
+            <div class="feature-col-icon">
+              <i data-lucide="mail"></i>
+            </div>
+            <div class="feature-col-text">
+              <h4>Adathalászat szűrése</h4>
+              <p>Kiszűrjük a veszélyes e-maileket és weboldalakat.</p>
+            </div>
+          </div>
+          <div class="feature-col">
+            <div class="feature-col-icon">
+              <i data-lucide="credit-card"></i>
+            </div>
+            <div class="feature-col-text">
+              <h4>Biztonságos tranzakciók</h4>
+              <p>Extra védelem minden online fizetéshez és átutaláshoz.</p>
+            </div>
+          </div>
+          <div class="feature-col">
+            <div class="feature-col-icon">
+              <i data-lucide="bell"></i>
+            </div>
+            <div class="feature-col-text">
+              <h4>Azonnali értesítések</h4>
+              <p>Értesítjük a fontos eseményekről és kockázatokról.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Bottom Lock line -->
+        <div class="hero-footer-notice">
+          <i data-lucide="lock"></i>
+          <span>Az Ön biztonsága a legfontosabb számunkra.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alert Banner -->
+    <div class="alert-banner" role="alert">
+      <div class="alert-container">
+        <div class="alert-icon" aria-hidden="true">
+          <i data-lucide="alert-circle" style="color: var(--warning);"></i>
+        </div>
+        <div class="alert-content">
+          <strong>Aktuális figyelmeztetés:</strong> 2024-ben megnövekedett a banki alkalmazottnak kiadó telefonos csalók száma. Bankja soha nem kér PIN-kódot vagy jelszót telefonon!
+        </div>
+        <button type="button" class="alert-close" aria-label="Értesítés bezárása" onclick="this.closest('.alert-banner').style.display='none'">✕</button>
+      </div>
+    </div>
+
+    <!-- Fraud Categories Grid -->
+    <section class="categories-section">
+      <div class="section-header">
+        <div class="section-eyebrow">Ismerje fel</div>
+        <h2>A leggyakoribb online csalások</h2>
+        <p>Részletes útmutatók minden csalástípushoz, amellyel szembesülhet Magyarországon</p>
+      </div>
+      <div class="categories-grid" id="categoriesGrid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Quick Check Tool -->
+    <section class="quick-check-section">
+      <div class="quick-check-card">
+        <div class="qc-left">
+          <div class="qc-icon">
+            <i data-lucide="search"></i>
+          </div>
+          <div>
+            <h3>Ellenőrizze a gyanús linket</h3>
+            <p>Illessze be az URL-t vagy e-mail-t, és azonnal megmutatjuk, biztonságos-e</p>
+          </div>
+        </div>
+        <div class="qc-right">
+          <div class="qc-input-group">
+            <input type="text" id="quickCheckInput" placeholder="https://example.com vagy email@domain.com" class="qc-input" />
+            <button class="qc-btn" onclick="quickCheck()" aria-label="Ellenőrzés">
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+          <div id="quickCheckResult" class="qc-result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Protection Tips -->
+    <section class="tips-section">
+      <div class="tips-inner">
+      <div class="section-header">
+        <div class="section-eyebrow">Tippek</div>
+        <h2>5 alapvető védelmi lépés</h2>
+        <p>Kövesse ezeket az egyszerű lépéseket a digitális biztonságért</p>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card" style="--i:0">
+          <div class="tip-number">01</div>
+          <div class="tip-icon"><i data-lucide="key-round"></i></div>
+          <h4>Erős jelszavak</h4>
+          <p>Használjon legalább 12 karakteres, számokat, betűket és szimbólumokat tartalmazó jelszavakat. Minden fiókhoz más jelszó!</p>
+        </div>
+        <div class="tip-card" style="--i:1">
+          <div class="tip-number">02</div>
+          <div class="tip-icon"><i data-lucide="smartphone"></i></div>
+          <h4>Kétfaktoros hitelesítés</h4>
+          <p>Kapcsolja be a 2FA-t minden banki és fontos fiókján. Ez extra védelmi réteget jelent.</p>
+        </div>
+        <div class="tip-card" style="--i:2">
+          <div class="tip-number">03</div>
+          <div class="tip-icon"><i data-lucide="search"></i></div>
+          <h4>Ellenőrizze a feladót</h4>
+          <p>Gyanús e-mail vagy SMS esetén ne kattintson linkekre. Közvetlenül lépjen be a bank weboldalára.</p>
+        </div>
+        <div class="tip-card" style="--i:3">
+          <div class="tip-number">04</div>
+          <div class="tip-icon"><i data-lucide="phone"></i></div>
+          <h4>Visszahívás</h4>
+          <p>Ha valaki bankosnak adja ki magát és adatokat kér, tegye le, és hívja vissza a bank hivatalos számát.</p>
+        </div>
+        <div class="tip-card" style="--i:4">
+          <div class="tip-number">05</div>
+          <div class="tip-icon"><i data-lucide="shield-check"></i></div>
+          <h4>Frissítések</h4>
+          <p>Tartsa naprakészen eszközeit és alkalmazásait. A frissítések biztonsági javításokat tartalmaznak.</p>
+        </div>
+      </div>
+      </div><!-- end tips-inner -->
+    </section>
+
+    <!-- Official Resources Strip -->
+    <section class="resources-strip">
+      <div class="resources-strip-header">
+        <h3>Hivatalos szervek és segélyvonalak</h3>
+      </div>
+      <div class="resources-strip-grid">
+        <a href="https://www.mnb.hu" target="_blank" class="resource-strip-item">
+          <div class="rsi-icon mnb"><i data-lucide="landmark"></i></div>
+          <div class="rsi-info">
+            <span class="rsi-name">Magyar Nemzeti Bank</span>
+            <span class="rsi-desc">Pénzügyi fogyasztóvédelem</span>
+          </div>
+          <i data-lucide="external-link" class="external-icon"></i>
+        </a>
+        <a href="https://www.police.hu" target="_blank" class="resource-strip-item">
+          <div class="rsi-icon police"><i data-lucide="shield-alert"></i></div>
+          <div class="rsi-info">
+            <span class="rsi-name">Készenléti Rendőrség Nemzeti Nyomozó Iroda</span>
+            <span class="rsi-desc">Kiberbűnözés bejelentése</span>
+          </div>
+          <i data-lucide="external-link" class="external-icon"></i>
+        </a>
+        <a href="https://nbsz.gov.hu" target="_blank" class="resource-strip-item">
+          <div class="rsi-icon nbsz"><i data-lucide="lock"></i></div>
+          <div class="rsi-info">
+            <span class="rsi-name">NBSZ</span>
+            <span class="rsi-desc">Kibervédelmi Intézet</span>
+          </div>
+          <i data-lucide="external-link" class="external-icon"></i>
+        </a>
+        <div class="resource-strip-item emergency">
+          <div class="rsi-icon emergency-icon"><i data-lucide="alert-octagon"></i></div>
+          <div class="rsi-info">
+            <span class="rsi-name">Segélyhívó: 6012</span>
+            <span class="rsi-desc">Azonnali segítség</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FRAUD TYPES PAGE -->
+  <div id="page-fraud" class="page">
+    <div class="page-header">
+      <div class="page-header-decor"></div>
+      <div class="page-header-content">
+        <div class="breadcrumb">
+          <span onclick="showPage('home')">Főoldal</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="active">Csalástípusok</span>
+        </div>
+        <h1>Ismert online csalástípusok</h1>
+        <p>Részletes útmutatók és felismerési tanácsok minden csalástípushoz</p>
+      </div>
+    </div>
+
+    <div class="fraud-layout">
+      <!-- Sidebar -->
+      <aside class="fraud-sidebar">
+        <div class="sidebar-card">
+          <h4>Kategóriák</h4>
+          <div class="sidebar-menu" id="sidebarMenu">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div class="sidebar-emergency">
+          <div class="se-icon"><i data-lucide="alert-octagon"></i></div>
+          <p>Áldozat lett?</p>
+          <a href="tel:6012" class="se-btn">Hívja a 6012-t</a>
+          <button class="se-btn secondary" onclick="showPage('report')">Online bejelentés</button>
+        </div>
+      </aside>
+
+      <!-- Article Content -->
+      <main class="fraud-main">
+        <div id="articleContent">
+          <!-- Populated by JS -->
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- VERIFY PAGE -->
+  <div id="page-verify" class="page">
+    <div class="page-header">
+      <div class="page-header-decor"></div>
+      <div class="page-header-content">
+        <div class="breadcrumb">
+          <span onclick="showPage('home')">Főoldal</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="active">Ellenőrzés</span>
+        </div>
+        <h1>Ellenőrizze a gyanús tartalmat</h1>
+        <p>Használja eszközeinket weboldalak, e-mailek és telefonszámok ellenőrzéséhez</p>
+      </div>
+    </div>
+
+    <div class="verify-container">
+      <div class="verify-tabs">
+        <button class="vtab active" onclick="switchVerifyTab('url', this)" id="vtab-url"><i data-lucide="globe"></i> Weboldal</button>
+        <button class="vtab" onclick="switchVerifyTab('email', this)" id="vtab-email"><i data-lucide="mail"></i> E-mail</button>
+        <button class="vtab" onclick="switchVerifyTab('phone', this)" id="vtab-phone"><i data-lucide="phone"></i> Telefonszám</button>
+      </div>
+
+      <div class="verify-panel active" id="vpanel-url">
+        <div class="verify-input-section">
+          <h3>Weboldal ellenőrzés</h3>
+          <p>Adja meg a gyanús weboldal URL-jét az ellenőrzéshez</p>
+          <div class="verify-input-group">
+            <div class="verify-input-icon"><i data-lucide="globe"></i></div>
+            <input type="text" id="urlInput" placeholder="https://gyanusweboldal.hu" class="verify-input" />
+            <button class="verify-btn" onclick="verifyURL()">Ellenőrzés</button>
+          </div>
+          <div id="urlResult" class="verify-result"></div>
+        </div>
+        <div class="verify-resources">
+          <h4>Hivatalos ellenőrző eszközök</h4>
+          <div class="vr-grid">
+            <a href="https://transparencyreport.google.com/safe-browsing/search" target="_blank" class="vr-card">
+              <div class="vr-logo">G</div>
+              <div>
+                <strong>Google Safe Browsing</strong>
+                <span>Weboldalak biztonsági ellenőrzése</span>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M18 13V19C18 20.1 17.1 21 16 21H5C3.9 21 3 20.1 3 19V8C3 6.9 3.9 6 5 6H11M15 3H21V9M10 14L21 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </a>
+            <a href="https://www.virustotal.com" target="_blank" class="vr-card">
+              <div class="vr-logo vt">VT</div>
+              <div>
+                <strong>VirusTotal</strong>
+                <span>URL és fájl vírusellenőrzés</span>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M18 13V19C18 20.1 17.1 21 16 21H5C3.9 21 3 20.1 3 19V8C3 6.9 3.9 6 5 6H11M15 3H21V9M10 14L21 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </a>
+            <a href="https://web.trustpilot.com" target="_blank" class="vr-card">
+              <div class="vr-logo tp">TP</div>
+              <div>
+                <strong>Trustpilot</strong>
+                <span>Vállalati értékelések</span>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M18 13V19C18 20.1 17.1 21 16 21H5C3.9 21 3 20.1 3 19V8C3 6.9 3.9 6 5 6H11M15 3H21V9M10 14L21 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </a>
+            <a href="https://www.whois.com/whois/" target="_blank" class="vr-card">
+              <div class="vr-logo wh">WH</div>
+              <div>
+                <strong>WHOIS Lookup</strong>
+                <span>Domain regisztrációs adatok</span>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M18 13V19C18 20.1 17.1 21 16 21H5C3.9 21 3 20.1 3 19V8C3 6.9 3.9 6 5 6H11M15 3H21V9M10 14L21 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="verify-panel" id="vpanel-email">
+        <div class="verify-input-section">
+          <h3>E-mail ellenőrzés</h3>
+          <p>Ellenőrizze a gyanús e-mail feladóját</p>
+          <div class="verify-input-group">
+            <div class="verify-input-icon"><i data-lucide="mail"></i></div>
+            <input type="email" id="emailInput" placeholder="feladó@domain.com" class="verify-input" />
+            <button class="verify-btn" onclick="verifyEmail()">Ellenőrzés</button>
+          </div>
+          <div id="emailResult" class="verify-result"></div>
+        </div>
+        <div class="verify-resources">
+          <h4>E-mail ellenőrző eszközök</h4>
+          <div class="vr-grid">
+            <a href="https://mxtoolbox.com/EmailHeaders.aspx" target="_blank" class="vr-card">
+              <div class="vr-logo mx">MX</div>
+              <div>
+                <strong>MXToolbox</strong>
+                <span>E-mail fejléc elemzés</span>
+              </div>
+              <i data-lucide="external-link" class="external-icon"></i>
+            </a>
+            <a href="https://haveibeenpwned.com" target="_blank" class="vr-card">
+              <div class="vr-logo hb">HB</div>
+              <div>
+                <strong>HaveIBeenPwned</strong>
+                <span>Adatszivárgás ellenőrzés</span>
+              </div>
+              <i data-lucide="external-link" class="external-icon"></i>
+            </a>
+            <a href="https://www.emailrep.io" target="_blank" class="vr-card">
+              <div class="vr-logo er">ER</div>
+              <div>
+                <strong>EmailRep</strong>
+                <span>E-mail reputáció ellenőrzés</span>
+              </div>
+              <i data-lucide="external-link" class="external-icon"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="verify-panel" id="vpanel-phone">
+        <div class="verify-input-section">
+          <h3>Telefonszám ellenőrzés</h3>
+          <p>Ellenőrizze, hogy a szám összefügg-e ismert csalókkal</p>
+          <div class="verify-input-group">
+            <div class="verify-input-icon"><i data-lucide="phone"></i></div>
+            <input type="tel" id="phoneInput" placeholder="+36 1 234 5678" class="verify-input" />
+            <button class="verify-btn" onclick="verifyPhone()">Ellenőrzés</button>
+          </div>
+          <div id="phoneResult" class="verify-result"></div>
+        </div>
+        <div class="verify-resources">
+          <h4>Telefonszám ellenőrző eszközök</h4>
+          <div class="vr-grid">
+            <a href="https://www.numverify.com" target="_blank" class="vr-card">
+              <div class="vr-logo nv">NV</div>
+              <div>
+                <strong>Numverify</strong>
+                <span>Telefonszám validáció</span>
+              </div>
+              <i data-lucide="external-link" class="external-icon"></i>
+            </a>
+            <a href="https://www.shouldianswer.com" target="_blank" class="vr-card">
+              <div class="vr-logo si">SI</div>
+              <div>
+                <strong>Should I Answer</strong>
+                <span>Spam hívások adatbázisa</span>
+              </div>
+              <i data-lucide="external-link" class="external-icon"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Red Flags Checklist -->
+      <div class="red-flags-section">
+        <h3><i data-lucide="flag"></i> Figyelmeztetési jelek – Ellenőrzőlista</h3>
+        <div class="flags-grid">
+          <div class="flag-item danger" onclick="toggleFlag(this)">
+            <span class="flag-check"><i data-lucide="square"></i></span>
+            <span>Sürgős cselekvésre szólít fel</span>
+          </div>
+          <div class="flag-item danger" onclick="toggleFlag(this)">
+            <span class="flag-check"><i data-lucide="square"></i></span>
+            <span>PIN-kódot vagy jelszót kér</span>
+          </div>
+          <div class="flag-item danger" onclick="toggleFlag(this)">
+            <span class="flag-check"><i data-lucide="square"></i></span>
+            <span>Túl jó ajánlat (nyeremény, befektetés)</span>
+          </div>
+          <div class="flag-item warning" onclick="toggleFlag(this)">
+            <span class="flag-check"><i data-lucide="square"></i></span>
+            <span>Ismeretlen feladó</span>
+          </div>
+          <div class="flag-item warning" onclick="toggleFlag(this)">
+            <span class="flag-check"><i data-lucide="square"></i></span>
+            <span>Gyanús link (kis eltérés a valódi domain-től)</span>
+          </div>
+          <div class="flag-item warning" onclick="toggleFlag(this)">
+            <span class="flag-check"><i data-lucide="square"></i></span>
+            <span>Személyes adatok kérése e-mailben</span>
+          </div>
+          <div class="flag-item warning" onclick="toggleFlag(this)">
+            <span class="flag-check"><i data-lucide="square"></i></span>
+            <span>Nyelvtani hibák az üzenetben</span>
+          </div>
+          <div class="flag-item warning" onclick="toggleFlag(this)">
+            <span class="flag-check"><i data-lucide="square"></i></span>
+            <span>Ismeretlen melléklet</span>
+          </div>
+        </div>
+        <div class="flags-result" id="flagsResult">
+          <p>Jelölje be az alkalmazandó figyelmeztetési jeleket. Ha kettőnél több van bejelölve, valószínűleg csalásról van szó!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORT PAGE -->
+  <div id="page-report" class="page">
+    <div class="page-header">
+      <div class="page-header-decor"></div>
+      <div class="page-header-content">
+        <div class="breadcrumb">
+          <span onclick="showPage('home')">Főoldal</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="active">Bejelentés</span>
+        </div>
+        <h1>Csalás bejelentése</h1>
+        <p>Ha Ön áldozat lett vagy gyanús tevékenységet észlelt, kérjük, jelezze azt az illetékes hatóságoknak</p>
+      </div>
+    </div>
+
+    <div class="report-container">
+      <div class="report-emergency">
+        <div class="re-card urgent">
+          <div class="re-icon"><i data-lucide="alert-octagon"></i></div>
+          <div class="re-content">
+            <h3>Azonnali veszély esetén</h3>
+            <p>Ha pénze már átutalásra került vagy személyes adatait megszerezték</p>
+          </div>
+          <a href="tel:6012" class="re-btn"><i data-lucide="phone"></i> 6012 – Segélyhívó</a>
+        </div>
+        <div class="re-card bank">
+          <div class="re-icon"><i data-lucide="landmark"></i></div>
+          <div class="re-content">
+            <h3>Tiltsa le bankkártyáját</h3>
+            <p>Azonnal lépjen kapcsolatba bankjával a kártya letiltásához</p>
+          </div>
+          <a href="tel:+3614282600" class="re-btn secondary"><i data-lucide="phone"></i> MNB: +36 (1) 428 2600</a>
+        </div>
+      </div>
+
+      <div class="report-channels">
+        <h3>Bejelentési csatornák</h3>
+        <div class="channels-grid">
+          <div class="channel-card">
+            <div class="cc-header">
+              <div class="cc-icon police"><i data-lucide="shield-alert"></i></div>
+              <h4>Készenléti Rendőrség Nemzeti Nyomozó Iroda</h4>
+            </div>
+            <p>Kiberbűnözési cselekmények bejelentése az illetékes hatósághoz</p>
+            <div class="cc-links">
+              <a href="https://www.police.hu/hu/ugyintezes/elektronikus-ugyintezes/online-bejelentes" target="_blank" class="cc-link">Online bejelentés →</a>
+              <a href="tel:6017" class="cc-link">📞 6017 – Készenléti Rendőrség Nemzeti Nyomozó Iroda</a>
+            </div>
+          </div>
+          <div class="channel-card">
+            <div class="cc-header">
+              <div class="cc-icon mnb"><i data-lucide="landmark"></i></div>
+              <h4>Magyar Nemzeti Bank</h4>
+            </div>
+            <p>Pénzügyi visszaélések és engedély nélküli pénzügyi szolgáltatások bejelentése</p>
+            <div class="cc-links">
+              <a href="https://www.mnb.hu/fogyasztovédelem/panasz-bejelentes" target="_blank" class="cc-link">Panasz bejelentése →</a>
+              <a href="tel:+3614282600" class="cc-link">📞 +36 (1) 428 2600</a>
+            </div>
+          </div>
+          <div class="channel-card">
+            <div class="cc-header">
+              <div class="cc-icon nbsz"><i data-lucide="lock"></i></div>
+              <h4>NBSZ – Kibervédelmi Intézet</h4>
+            </div>
+            <p>Kiberbiztonsági incidensek és kritikus infrastruktúra elleni támadások bejelentése</p>
+            <div class="cc-links">
+              <a href="https://nbsz.gov.hu" target="_blank" class="cc-link">nbsz.gov.hu →</a>
+              <a href="mailto:incident@nbsz.gov.hu" class="cc-link">📧 incident@nbsz.gov.hu</a>
+            </div>
+          </div>
+          <div class="channel-card">
+            <div class="cc-header">
+              <div class="cc-icon eu"><i data-lucide="globe"></i></div>
+              <h4>Europol EC3</h4>
+            </div>
+            <p>Határokon átnyúló kiberbűnözési esetek bejelentése európai szinten</p>
+            <div class="cc-links">
+              <a href="https://www.europol.europa.eu/report-a-crime" target="_blank" class="cc-link">Bejelentés →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Steps After Fraud -->
+      <div class="after-fraud">
+        <h3>Mit tegyen, ha áldozat lett?</h3>
+        <div class="steps-timeline">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h4>Azonnal lépjen kapcsolatba bankjával</h4>
+              <p>Kérje a tranzakció visszafordítását és a kártya letiltását. Időben kell cselekedni!</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h4>Változtassa meg jelszavait</h4>
+              <p>Azonnal változtassa meg az összes online fiók jelszavát, különösen a banki és e-mail fiókokét.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h4>Dokumentáljon mindent</h4>
+              <p>Mentsen el minden bizonyítékot: képernyőfotók, e-mailek, SMS-ek, bankszámlakivonatok.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <h4>Tegyen feljelentést a Készenléti Rendőrség Nemzeti Nyomozó Irodánál</h4>
+              <p>Személyesen vagy online tegyen feljelentést a 6017-es számon vagy a police.hu oldalon.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">5</div>
+            <div class="step-content">
+              <h4>Értesítse ismerőseit</h4>
+              <p>Ha a csalók hozzáfértek a fiókjaihoz, figyelmeztesse ismerőseit, hogy nevében esetleg kontaktálhatják őket.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESOURCES PAGE -->
+  <div id="page-resources" class="page">
+    <div class="page-header">
+      <div class="page-header-decor"></div>
+      <div class="page-header-content">
+        <div class="breadcrumb">
+          <span onclick="showPage('home')">Főoldal</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="active">Források</span>
+        </div>
+        <h1>Hivatalos források és segítség</h1>
+        <p>Megbízható szervek és eszközök a digitális biztonságért</p>
+      </div>
+    </div>
+
+    <div class="resources-container">
+      <div class="res-section">
+        <h3><i data-lucide="building"></i> Magyar hatóságok</h3>
+        <div class="res-grid">
+          <a href="https://www.mnb.hu" target="_blank" class="res-card">
+            <div class="rc-top">
+              <div class="rc-badge mnb">MNB</div>
+              <i data-lucide="external-link" class="external-icon"></i>
+            </div>
+            <h4>Magyar Nemzeti Bank</h4>
+            <p>Pénzügyi fogyasztóvédelem, engedélyezett intézmények listája, panaszbejelentés</p>
+            <span class="rc-url">mnb.hu</span>
+          </a>
+          <a href="https://www.police.hu" target="_blank" class="res-card">
+            <div class="rc-top">
+              <div class="rc-badge police"><i data-lucide="shield"></i></div>
+              <i data-lucide="external-link" class="external-icon"></i>
+            </div>
+            <h4>Készenléti Rendőrség Nemzeti Nyomozó Iroda</h4>
+            <p>Kiberbűnözés bejelentése, online feljelentés lehetősége</p>
+            <span class="rc-url">police.hu</span>
+          </a>
+          <a href="https://nbsz.gov.hu" target="_blank" class="res-card">
+            <div class="rc-top">
+              <div class="rc-badge nbsz">NBSZ</div>
+              <i data-lucide="external-link" class="external-icon"></i>
+            </div>
+            <h4>NBSZ – Kibervédelmi Intézet</h4>
+            <p>Nemzeti kiberbiztonsági hatóság, incidenskezelés, figyelmeztetések</p>
+            <span class="rc-url">nbsz.gov.hu</span>
+          </a>
+          <a href="https://naih.hu" target="_blank" class="res-card">
+            <div class="rc-top">
+              <div class="rc-badge naih">NAIH</div>
+              <i data-lucide="external-link" class="external-icon"></i>
+            </div>
+            <h4>NAIH – Adatvédelmi Hatóság</h4>
+            <p>Személyes adatok védelme, adatszivárgások bejelentése, GDPR jogok</p>
+            <span class="rc-url">naih.hu</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="res-section">
+        <h3><i data-lucide="globe"></i> Európai uniós szervek</h3>
+        <div class="res-grid">
+          <a href="https://www.europol.europa.eu" target="_blank" class="res-card">
+            <div class="rc-top">
+              <div class="rc-badge eu">EU</div>
+              <i data-lucide="external-link" class="external-icon"></i>
+            </div>
+            <h4>Europol EC3</h4>
+            <p>Európai Kiberbűnözési Központ – határokon átnyúló cybercrime esetek</p>
+            <span class="rc-url">europol.europa.eu</span>
+          </a>
+          <a href="https://www.enisa.europa.eu" target="_blank" class="res-card">
+            <div class="rc-top">
+              <div class="rc-badge enisa">ENISA</div>
+              <i data-lucide="external-link" class="external-icon"></i>
+            </div>
+            <h4>ENISA</h4>
+            <p>Európai Uniós Kiberbiztonsági Ügynökség – irányelvek, jelentések, tanácsok</p>
+            <span class="rc-url">enisa.europa.eu</span>
+          </a>
+          <a href="https://ec.europa.eu/info/live-work-travel-eu/consumer-rights_en" target="_blank" class="res-card">
+            <div class="rc-top">
+              <div class="rc-badge ecc">ECC</div>
+              <i data-lucide="external-link" class="external-icon"></i>
+            </div>
+            <h4>ECC Hungary</h4>
+            <p>Európai Fogyasztói Központ – határokon átnyúló vásárlói problémák</p>
+            <span class="rc-url">ec.europa.eu</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="res-section">
+        <h3><i data-lucide="wrench"></i> Online biztonsági eszközök</h3>
+        <div class="tools-grid">
+          <div class="tool-category">
+            <h4><i data-lucide="globe"></i> Weboldal ellenőrzés</h4>
+            <div class="tools-list">
+              <a href="https://transparencyreport.google.com/safe-browsing/search" target="_blank" class="tool-item">
+                <span>Google Safe Browsing</span>
+                <span class="tool-tag free">Ingyenes</span>
+              </a>
+              <a href="https://www.virustotal.com" target="_blank" class="tool-item">
+                <span>VirusTotal</span>
+                <span class="tool-tag free">Ingyenes</span>
+              </a>
+              <a href="https://www.sucuri.net/website-security-check/" target="_blank" class="tool-item">
+                <span>Sucuri SiteCheck</span>
+                <span class="tool-tag free">Ingyenes</span>
+              </a>
+              <a href="https://sslchecker.com" target="_blank" class="tool-item">
+                <span>SSL Checker</span>
+                <span class="tool-tag free">Ingyenes</span>
+              </a>
+            </div>
+          </div>
+          <div class="tool-category">
+            <h4><i data-lucide="mail"></i> E-mail ellenőrzés</h4>
+            <div class="tools-list">
+              <a href="https://haveibeenpwned.com" target="_blank" class="tool-item">
+                <span>HaveIBeenPwned</span>
+                <span class="tool-tag free">Ingyenes</span>
+              </a>
+              <a href="https://mxtoolbox.com" target="_blank" class="tool-item">
+                <span>MXToolbox</span>
+                <span class="tool-tag free">Ingyenes</span>
+              </a>
+              <a href="https://hunter.io/email-verifier" target="_blank" class="tool-item">
+                <span>Hunter Email Verifier</span>
+                <span class="tool-tag free">Ingyenes</span>
+              </a>
+            </div>
+          </div>
+          <div class="tool-category">
+            <h4><i data-lucide="phone"></i> Telefonszám ellenőrzés</h4>
+            <div class="tools-list">
+              <a href="https://www.shouldianswer.com" target="_blank" class="tool-item">
+                <span>Should I Answer</span>
+                <span class="tool-tag free">Ingyenes</span>
+              </a>
+              <a href="https://www.truecaller.com" target="_blank" class="tool-item">
+                <span>Truecaller</span>
+                <span class="tool-tag free">Ingyenes</span>
+              </a>
+              <a href="https://www.callcenter.hu" target="_blank" class="tool-item">
+                <span>CallCenter.hu</span>
+                <span class="tool-tag free">Magyar</span>
+              </a>
+            </div>
+          </div>
+          <div class="tool-category">
+            <h4><i data-lucide="key"></i> Jelszó biztonság</h4>
+            <div class="tools-list">
+              <a href="https://www.lastpass.com" target="_blank" class="tool-item">
+                <span>LastPass</span>
+                <span class="tool-tag free">Ingyenes/Prémium</span>
+              </a>
+              <a href="https://bitwarden.com" target="_blank" class="tool-item">
+                <span>Bitwarden</span>
+                <span class="tool-tag free">Ingyenes</span>
+              </a>
+              <a href="https://security.google.com/settings/security/checkup" target="_blank" class="tool-item">
+                <span>Google Security Checkup</span>
+                <span class="tool-tag free">Ingyenes</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Licensed Banks -->
+      <div class="res-section">
+        <h3><i data-lucide="landmark"></i> Magyarországon engedélyezett bankok listája</h3>
+        <p class="res-note">Az alábbi bankok rendelkeznek MNB engedéllyel és törvényes keretek között működnek. Mindig ellenőrizze, hogy bankja szerepel-e az MNB hivatalos nyilvántartásában!</p>
+        <a href="https://www.mnb.hu/felugyelet/engedelyek-es-hatarozatok/penzugyi-szervezetek/penzugyi-vallalkozasok" target="_blank" class="mnb-registry-btn">
+          <i data-lucide="shield" style="margin-right: 8px;"></i>
+          MNB Hivatalos Nyilvántartás →
+        </a>
+        <div class="banks-grid">
+          <div class="bank-card">OTP Bank</div>
+          <div class="bank-card">K&H Bank</div>
+          <div class="bank-card">Erste Bank</div>
+          <div class="bank-card">Raiffeisen Bank</div>
+          <div class="bank-card">UniCredit Bank</div>
+          <div class="bank-card">Budapest Bank</div>
+          <div class="bank-card">CIB Bank</div>
+          <div class="bank-card">MBH Bank</div>
+          <div class="bank-card">Takarékbank</div>
+          <div class="bank-card">Magnet Bank</div>
+        </div>
+        <p class="res-note warning-note"><i data-lucide="alert-triangle"></i> Bármilyen bank, amely nem szerepel az MNB nyilvántartásában, illegálisan működik! Ne utaljon pénzt és ne adjon meg személyes adatokat!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo-block">
+            <img src="nni-logo.svg" alt="NNI Logo" class="footer-logo-img" />
+            <div class="logo-text">
+              <span class="logo-main">Készenléti Rendőrség</span>
+              <span class="logo-sub">Nemzeti Nyomozó Iroda</span>
+            </div>
+          </div>
+          <p>Magyarország kiberbiztonsági tájékoztató portálja. Az Ön digitális biztonsága a mi küldetésünk.</p>
+        </div>
+        <div class="footer-links">
+          <button type="button" class="footer-link" onclick="showPage('fraud')">Csalástípusok</button>
+          <button type="button" class="footer-link" onclick="showPage('verify')">Ellenőrzés</button>
+          <button type="button" class="footer-link" onclick="showPage('report')">Bejelentés</button>
+          <button type="button" class="footer-link" onclick="showPage('resources')">Források</button>
+          <a href="https://www.mnb.hu" target="_blank" rel="noopener" class="footer-link">Magyar Nemzeti Bank ↗</a>
+          <a href="https://www.police.hu" target="_blank" rel="noopener" class="footer-link">Készenléti Rendőrség Nemzeti Nyomozó Iroda ↗</a>
+          <a href="tel:6012" class="footer-link">📞 6012 – Segélyhívó</a>
+          <a href="tel:6017" class="footer-link">📞 6017 – Készenléti Rendőrség Nemzeti Nyomozó Iroda</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-legal">© 2024 Készenléti Rendőrség Nemzeti Nyomozó Iroda – Oktatási és tájékoztató célú platform | Minden tartalom tájékoztató jellegű</p>
+        <p class="footer-disclaimer">Ez egy tájékoztató oldal. Nem végzünk pénzügyi tranzakciókat.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Threat Scanner HUD Overlay Modal -->
+  <div id="scannerOverlay" class="scanner-overlay" role="dialog" aria-modal="true" style="display:none;">
+    <div class="scanner-hud">
+      <div class="scanner-header">
+        <div class="scanner-title-group">
+          <div class="scanner-logo-icon">
+            <i data-lucide="shield-alert"></i>
+          </div>
+          <div>
+            <span class="hud-main">KR NNI Scan</span>
+            <span class="hud-sub">Threat Scanner v3.1</span>
+          </div>
+        </div>
+        <button class="hud-close-btn" onclick="closeScanner()" aria-label="Bezárás">✕</button>
+      </div>
+      
+      <div class="scanner-body">
+        <!-- Status Row -->
+        <div class="hud-grid">
+          <div class="hud-card">
+            <span class="hud-card-label">Rendszer IP-cím</span>
+            <span id="scanIpAddress" class="hud-card-value font-mono">Lekérdezés...</span>
+          </div>
+          <div class="hud-card">
+            <span class="hud-card-label">Vizsgálati Állapot</span>
+            <span id="scanStatus" class="hud-card-value text-cyan">INICIALIZÁLÁS...</span>
+          </div>
+          <div class="hud-card">
+            <span class="hud-card-label">Detektált Veszélyek</span>
+            <span id="scanThreats" class="hud-card-value text-green">0</span>
+          </div>
+        </div>
+        
+        <!-- Live Console Scanning Monitor -->
+        <div class="hud-display">
+          <div class="scan-grid-decor"></div>
+          <div id="scanLine" class="scan-line"></div>
+          <div class="hud-console">
+            <div id="hudLogContainer" class="hud-log-container">
+              <!-- Logs appended via JavaScript -->
+            </div>
+          </div>
+        </div>
+        
+        <!-- Scanning Progress Area -->
+        <div class="hud-progress-container">
+          <div class="hud-progress-bar-wrap">
+            <div id="scanProgressBar" class="hud-progress-bar" style="width: 0%;"></div>
+          </div>
+          <div class="hud-progress-info">
+            <span id="scanProgressPercent">0%</span>
+            <span>Vizsgálat folyamatban...</span>
+          </div>
+        </div>
+        
+        <!-- Scanning Results Panel (initially hidden) -->
+        <div id="scanResultPanel" class="hud-result-panel" style="display:none;">
+          <!-- Loaded dynamically after completed scan -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=1.0.8"></script>
+  <!-- Telegram Live Chat Widget -->
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="widget.js"></script>
+</body>
+</html>

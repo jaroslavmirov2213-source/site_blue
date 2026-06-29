@@ -1,0 +1,74 @@
+<svg class="nni-logo-svg" viewBox="0 0 160 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Text Paths for Curved Ribbons -->
+    <path id="text-path-top" d="M 40,25 Q 80,20 120,25" fill="none" />
+    <path id="text-path-middle" d="M 20,76 Q 80,62 140,76" fill="none" />
+    <path id="text-path-bottom" d="M 16,163 Q 80,153 144,163" fill="none" />
+    
+    <!-- Shield Clip Path for Hungarian Flag -->
+    <clipPath id="shield-clip">
+      <path d="M 80,18 L 120,18 L 120,26 L 140,26 L 140,100 C 140,138 116,170 80,185 C 44,170 20,138 20,100 L 20,26 L 40,26 L 40,18 Z" />
+    </clipPath>
+
+    <!-- Drop Shadow for Banners -->
+    <filter id="drop-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.3" />
+    </filter>
+  </defs>
+
+  <!-- Outer Shield Frame (Dark slate blue with gold borders) -->
+  <path d="M 80,12 L 124,12 L 124,22 L 146,22 L 146,100 C 146,142 118,176 80,192 C 42,176 14,142 14,100 L 14,22 L 36,22 L 36,12 Z" 
+        fill="#1e2f3e" stroke="#bca166" stroke-width="2.5" stroke-linejoin="round" />
+  
+  <!-- Outer Inner Gold Accent Line -->
+  <path d="M 80,15 L 122,15 L 122,24 L 143,24 L 143,100 C 143,139 116,173 80,188 C 44,173 17,139 17,100 L 17,24 L 38,24 L 38,15 Z" 
+        fill="none" stroke="#bca166" stroke-width="0.75" opacity="0.6" />
+
+  <!-- Clipped Flag Background (Red, White, Green) -->
+  <g clip-path="url(#shield-clip)">
+    <!-- Red Stripe -->
+    <rect x="10" y="10" width="140" height="64" fill="#c22f3d" />
+    <!-- White Stripe -->
+    <rect x="10" y="74" width="140" height="56" fill="#ffffff" />
+    <!-- Green Stripe -->
+    <rect x="10" y="130" width="140" height="60" fill="#1b7a43" />
+    
+    <!-- Fine inner border inside clip -->
+    <path d="M 80,18 L 120,18 L 120,26 L 140,26 L 140,100 C 140,138 116,170 80,185 C 44,170 20,138 20,100 L 20,26 L 40,26 L 40,18 Z" 
+          fill="none" stroke="#101d29" stroke-width="1.5" opacity="0.4" />
+  </g>
+
+  <!-- Top Ribbon Banner (POLICE) -->
+  <path d="M 35,14 Q 80,7 125,14 L 123,28 Q 80,21 37,28 Z" fill="#1e2f3e" stroke="#bca166" stroke-width="1.25" filter="url(#drop-shadow)" />
+  <text font-family="'Outfit', 'Inter', sans-serif" font-weight="900" font-size="9" letter-spacing="1.5">
+    <textPath href="#text-path-top" startOffset="50%" text-anchor="middle" fill="#d4af37">POLICE</textPath>
+  </text>
+
+  <!-- NNI Lettering (Center Shield, layered on top of the flag) -->
+  <!-- 3D Shadow/Outline effect for NNI -->
+  <text x="80" y="129" font-family="'Outfit', 'Georgia', serif" font-size="34" font-weight="900" fill="#15222e" text-anchor="middle" stroke="#15222e" stroke-width="4" stroke-linejoin="round">NNI</text>
+  <text x="80" y="129" font-family="'Outfit', 'Georgia', serif" font-size="34" font-weight="900" fill="#bca166" text-anchor="middle" stroke="#ffffff" stroke-width="1" stroke-linejoin="round">NNI</text>
+  <text x="80" y="129" font-family="'Outfit', 'Georgia', serif" font-size="34" font-weight="900" fill="#bca166" text-anchor="middle">NNI</text>
+
+  <!-- Middle Ribbon Banner (NEMZETI) -->
+  <!-- Ribbon Left Fold -->
+  <path d="M 15,65 L 20,53 L 26,59 Z" fill="#101c27" stroke="#bca166" stroke-width="0.75" />
+  <!-- Ribbon Right Fold -->
+  <path d="M 145,65 L 140,53 L 134,59 Z" fill="#101c27" stroke="#bca166" stroke-width="0.75" />
+  <!-- Ribbon Main Body -->
+  <path d="M 12,65 Q 80,50 148,65 L 144,81 Q 80,66 16,81 Z" fill="#1e2f3e" stroke="#bca166" stroke-width="1.25" filter="url(#drop-shadow)" />
+  <text font-family="'Outfit', 'Inter', sans-serif" font-weight="800" font-size="10" letter-spacing="2">
+    <textPath href="#text-path-middle" startOffset="50%" text-anchor="middle" fill="#ffffff">NEMZETI</textPath>
+  </text>
+
+  <!-- Bottom Ribbon Banner (NYOMOZÓ IRODA) -->
+  <!-- Ribbon Left Fold -->
+  <path d="M 12,152 L 18,140 L 24,146 Z" fill="#101c27" stroke="#bca166" stroke-width="0.75" />
+  <!-- Ribbon Right Fold -->
+  <path d="M 148,152 L 142,140 L 136,146 Z" fill="#101c27" stroke="#bca166" stroke-width="0.75" />
+  <!-- Ribbon Main Body -->
+  <path d="M 10,152 Q 80,141 150,152 L 144,169 Q 80,158 16,169 Z" fill="#1e2f3e" stroke="#bca166" stroke-width="1.25" filter="url(#drop-shadow)" />
+  <text font-family="'Outfit', 'Inter', sans-serif" font-weight="800" font-size="8.5" letter-spacing="1">
+    <textPath href="#text-path-bottom" startOffset="50%" text-anchor="middle" fill="#ffffff">NYOMOZÓ IRODA</textPath>
+  </text>
+</svg>
